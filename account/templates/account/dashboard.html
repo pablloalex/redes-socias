@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h1>Dashboard</h1>
+
+    {% with total_images_created=request.user.images_created.count %}
+        <p>Welcome to your dashboard. You have bookmarked
+            {{ total_images_created }} images.</p>
+    {% endwith %}
+
+    {% static 'js/bookmarklet_launcher.js' as launcher_url %}
+
+    <p>
+        Drag the following button to your bookmarks toolbar
+        to bookmark images from other websites:
+    </p>
+
+    <p>
+        <a href="javascript:(function(){
+            var script = document.createElement('script');
+            script.src = '{{ request.scheme }}://{{ request.get_host }}{{ launcher_url }}?r=' + Math.random();
+            document.body.appendChild(script);
+        })();">
+            BOOKMARK IT
+        </a>
+    </p>
+{% endblock %}
